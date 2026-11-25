@@ -1,3 +1,4 @@
+import { DeviceProtocolType } from '../../../data-core/enums/device-protocol-type.enum'
 import { NTPTimeMode } from '../../../data-core/enums/ntp-time-mode.enum'
 import { InputProxyChannel } from '../../../data-core/models/arm/input-proxy-channel.model'
 import { SystemTime } from '../../../data-core/models/arm/system-time.model'
@@ -95,6 +96,16 @@ export class CheckTool {
       return {
         result: false,
         message: '请选择协议类型',
+        inner: true,
+      }
+    }
+    if (
+      data.SourceChannel.ProtocolType === DeviceProtocolType.Rtsp &&
+      !data.SourceChannel.RtspUrl
+    ) {
+      return {
+        result: false,
+        message: '请输入拉流地址',
         inner: true,
       }
     }

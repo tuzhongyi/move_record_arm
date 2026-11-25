@@ -23,4 +23,18 @@ export class VideoSourceChannel implements IModel {
   WebPortNo?: number
   /**	String	设备型号，G3、G5	O	*/
   DeviceModel?: string
+
+  /**
+   * String
+   * 拉流地址。
+   * 仅 ProtocolType 为 RTSP 时，添加和修改必须填写。
+   * 只接受绝对地址 rtsp://，不接受 rtsps://。HostAddress、PortNo 仍然必填，
+   * 只用于设备归并和展示，不用于拼接该地址。UserName、Password 可选；
+   * 地址中已带用户信息时以地址为准，忽略这两个字段。
+   * 地址里只有用户名时密码为空。
+   * 其他协议忽略本字段，JSON 中可以不出现。
+   * O
+   * RW
+   **/
+  RtspUrl?: string
 }

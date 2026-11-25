@@ -82,6 +82,8 @@ export class Language {
         return DeviceProtocolType.Howell8000
       case DeviceProtocolType.Onvif:
         return DeviceProtocolType.Onvif
+      case DeviceProtocolType.Rtsp:
+        return DeviceProtocolType.Rtsp
 
       default:
         return def

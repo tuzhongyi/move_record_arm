@@ -19,7 +19,7 @@ class DetailsWindow extends WindowModel<DetailsWindowQuery> {
   }
   style = {
     width: '600px',
-    height: '740px',
+    height: '780px',
   }
   url: string = '../device-channel-details/device-channel-details.html'
 }
