@@ -18,8 +18,8 @@ class DetailsWindow extends WindowModel<DetailsWindowQuery> {
     this.query.id = undefined
   }
   style = {
-    width: '600px',
-    height: '780px',
+    width: '780px',
+    height: '540px',
   }
   url: string = '../device-channel-details/device-channel-details.html'
 }

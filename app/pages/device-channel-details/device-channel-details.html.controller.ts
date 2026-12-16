@@ -38,6 +38,7 @@ export class DeviceChannelDetailsHtmlController {
     ) as HTMLSpanElement,
     CameraSide: document.getElementById('CameraSide') as HTMLSelectElement,
     Audio: document.getElementById('Audio') as HTMLInputElement,
+    PTZEnabled: document.getElementById('PTZEnabled') as HTMLInputElement,
     IORecorded: document.getElementById('IORecorded') as HTMLInputElement,
     buttons: {
       ok: document.getElementById('ok') as HTMLButtonElement,
@@ -138,6 +139,7 @@ export class DeviceChannelDetailsHtmlController {
     this.element.DeviceModel.value = data.SourceChannel.DeviceModel ?? ''
     this.element.CameraSide.value = data.CameraSide ?? ''
     this.element.Audio.checked = data.AudioEnabled ?? false
+    this.element.PTZEnabled.checked = data.PTZEnabled ?? false
     this.element.IORecorded.checked = data.IORecorded ?? false
 
     this.changePositionNo(data.PositionNo ?? 1)
@@ -185,7 +187,9 @@ export class DeviceChannelDetailsHtmlController {
     )
     data.CameraSide = HtmlTool.get(this.element.CameraSide.value)
     data.AudioEnabled = this.element.Audio.checked
+    data.PTZEnabled = this.element.PTZEnabled.checked
     data.IORecorded = this.element.IORecorded.checked
+
     return data
   }
 }
