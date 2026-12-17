@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-cmn-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <!-- <meta http-equiv=  "Expires" content=  "Sun Oct 15 2017 20:39:53 GMT+0800 (CST)"   />  -->
+    <title>移动录像</title>
+    <link rel="shortcut icon" href="../../../favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../../../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../../../assets/css/howell.css" />
+
+    <script src="../../../assets/js/ext.js"></script>
+    <script src="../../../assets/js/jquery.min.js"></script>
+    <script src="../../../assets/js/jquery.tablesorter.js"></script>
+  </head>
+
+  <body>
+    <div class="device-sensor-list">
+      <div class="device-sensor-list-head">
+        <div class="head-title">传感器</div>
+        <div class="operation">
+          <div class="input-button">
+            <input
+              id="search_text"
+              type="text"
+              autocomplete="off"
+              placeholder="请输入关键字"
+            /><button id="search_button">查询</button>
+          </div>
+        </div>
+      </div>
+      <div class="device-sensor-list-body">
+        <div class="table">
+          <table id="table" border="0" cellpadding="0" cellspacing="0">
+            <thead>
+              <tr>
+                <th sort="Id">编号</th>
+                <th sort="Name">名称</th>
+                <th sort="AbbrName">缩写</th>
+                <th>当前数值</th>
+                <th sort="Unit">单位</th>
+                <th sort="Enabled">启用</th>
+                <th sort="Level1Threshold">一级阈值</th>
+                <th sort="Level2Threshold">二级阈值</th>
+                <th sort="MinValue">最小值</th>
+                <th sort="MaxValue">最大值</th>
+                <th sort="LevelDuration">持续时长(秒)</th>
+                <th sort="Frequency">刷新频率(ms)</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div style="display: none">
+      <a href="../device-sensor-details/device-sensor-details.html"></a>
+    </div>
+  </body>
+  <script src="./device-sensor-list.ts"></script>
+</html>

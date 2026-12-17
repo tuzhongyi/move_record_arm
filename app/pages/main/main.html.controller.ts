@@ -130,6 +130,8 @@ export class ArmMainHtmlController {
         return '../network-nvr-index/network-nvr-index.html'
       case 'device_channel':
         return '../device-channel-index/device-channel-index.html'
+      case 'device_sensor':
+        return '../device-sensor-index/device-sensor-index.html'
       case 'device_usb':
         return '../device-usb-index/device-usb-index.html'
       case 'device_gps':
@@ -138,6 +140,8 @@ export class ArmMainHtmlController {
         return '../record-file-index/record-file-index.html'
       case 'record_config':
         return '../record-config-index/record-config-index.html'
+      case 'event_content':
+        return '../event-content-index/event-content-index.html'
       default:
         return ''
     }

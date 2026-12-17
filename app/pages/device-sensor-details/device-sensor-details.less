@@ -1,0 +1,26 @@
+.device-sensor-details {
+  box-sizing: border-box;
+
+  .forms {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    .form-item {
+      width: calc((100% - 10px) * 0.5);
+
+      &.full {
+        width: 100%;
+      }
+
+      &-title {
+        width: 120px;
+      }
+
+      &-value {
+        width: calc(100% - 120px);
+      }
+
+    }
+  }
+}

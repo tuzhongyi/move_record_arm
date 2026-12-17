@@ -14,10 +14,6 @@
       {
         "id": "system_maintain",
         "name": "系统维护"
-      },
-      {
-        "id": "system_io",
-        "name": "输入/输出"
       }
     ]
   },
@@ -48,12 +44,22 @@
         "name": "代理通道"
       },
       {
-        "id": "device_usb",
-        "name": "USB"
+        "id": "device_sensor",
+        "name": "传感器"
       },
       {
-        "id": "device_gps",
-        "name": "坐标信息"
+        "id": "device_usb",
+        "name": "USB"
+      }
+    ]
+  },
+  "event": {
+    "id": "event",
+    "name": "事件",
+    "children": [
+      {
+        "id": "event_content",
+        "name": "AI上传事件"
       }
     ]
   },

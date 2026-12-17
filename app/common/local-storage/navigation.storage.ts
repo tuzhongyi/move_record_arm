@@ -4,7 +4,9 @@ import { NavigationAIEventStorage } from './navigation-ai-event.storage'
 import { NavigationAIModelStorage } from './navigation-ai-model.storage'
 import { NavigationDeviceChannelStorage } from './navigation-device-channel.storage'
 import { NavigationDeviceGpsStorage } from './navigation-device-gps.storage'
+import { NavigationDeviceSensorStorage } from './navigation-device-sensor.storage'
 import { NavigationDeviceUsbStorage } from './navigation-device-usb.storage'
+import { NavigationEventContentStorage } from './navigation-event-content.storage'
 import { NavigationNetworkConfigStorage } from './navigation-network-config.storage'
 import { NavigationNetworkFrpStorage } from './navigation-network-frp.storage'
 import { NavigationNetworkNVRStorage } from './navigation-network-nvr.storage'
@@ -53,6 +55,10 @@ export class NavigationStorage implements IStorage<NavigationIndex> {
     for (const key in ai) {
       ai[key].clear()
     }
+    let event = this.event as any
+    for (const key in event) {
+      event[key].clear()
+    }
   }
 
   system = {
@@ -69,6 +75,7 @@ export class NavigationStorage implements IStorage<NavigationIndex> {
   }
   device = {
     channel: new NavigationDeviceChannelStorage(),
+    sensor: new NavigationDeviceSensorStorage(),
     usb: new NavigationDeviceUsbStorage(),
     gps: new NavigationDeviceGpsStorage(),
   }
@@ -80,5 +87,8 @@ export class NavigationStorage implements IStorage<NavigationIndex> {
   record = {
     config: new NavigationRecordConfigStorage(),
     file: new NavigationRecordFileStorage(),
+  }
+  event = {
+    content: new NavigationEventContentStorage(),
   }
 }

@@ -1,0 +1,105 @@
+.event-content-list {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+
+  &-filter {
+    flex: none;
+    margin-bottom: 20px;
+
+    @gap: 40px;
+    @column: 3;
+
+
+    .forms {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      flex-direction: unset;
+      gap: 10px @gap;
+
+      .form-item {
+        width: calc((100% - @gap * (@column - 1)) / @column);
+        height: 50px;
+        gap: 10px;
+
+        &-title {
+          width: 64px;
+        }
+
+        &-value {
+          width: calc(100% - 10px - 64px);
+        }
+
+        &.submit {
+          margin: 0;
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+
+  &-body {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+
+    .table {
+      height: calc(100% - 60px);
+
+      .picture-button {
+        width: auto;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      td.trigger-type {
+        &.trigger-1 {
+          color: #2d76ce;
+        }
+        &.trigger-2 {
+          color: #2ba245;
+        }
+        &.trigger-3 {
+          color: #999999;
+        }
+        &.trigger-4 {
+          color: #ec2b2b;
+        }
+      }
+
+      td.uploaded-state {
+        &.uploaded-yes {
+          color: #2ba245;
+        }
+        &.uploaded-no {
+          color: #fe810b;
+        }
+      }
+    }
+
+    .page {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+
+      .page_div {
+        width: auto;
+        margin: 0;
+      }
+    }
+  }
+
+  .button-white {
+    width: 90px;
+    height: 30px;
+  }
+}

@@ -4,6 +4,7 @@ import { SystemInputProxyUrl } from './system-input-proxy.url'
 import { SystemIOUrl } from './system-io.url'
 import { SystemNetworkUrl } from './system-network.url'
 import { SystemSecurityUrl } from './system-security.url'
+import { SystemSensorUrl } from './system-sensor.url'
 import { SystemConfigUrl } from './system_config.url'
 import { SystemDataUrl } from './system_data.url'
 import { SystemFileUrl } from './system_file.url'
@@ -77,5 +78,9 @@ export class ArmSystemUrl {
 
   static get io() {
     return new SystemIOUrl(this.basic())
+  }
+
+  static get sensor() {
+    return new SystemSensorUrl(this.basic())
   }
 }

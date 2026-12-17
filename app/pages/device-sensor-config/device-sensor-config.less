@@ -1,0 +1,53 @@
+.device-sensor-config {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+
+  .forms {
+    width: 500px;
+
+    .form-item {
+      &-title {
+        width: 200px;
+      }
+
+      &-value {
+        width: calc(100% - 200px);
+      }
+
+      &.sensor-item {
+        height: auto;
+        min-height: 30px;
+        align-items: flex-start;
+        padding-top: 4px;
+
+        .form-item-title {
+          line-height: 30px;
+        }
+      }
+    }
+  }
+
+  .sensor-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 10px;
+    width: 100%;
+
+    .sensor-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 14px;
+
+      span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+}

@@ -17,6 +17,7 @@ import { SystemInputProxyRequestService } from './input-proxy/system-input-proxy
 import { SystemIORequestService } from './io/system-io.service'
 import { SystemNetworkRequestService } from './network/system-network.service'
 import { SystemSecurityRequestService } from './security/system-security.service'
+import { SystemSensorRequestService } from './sensor/system-sensor.service'
 import { SystemCommand } from './system.params'
 import { SystemTimeRequestService } from './time/system-time.service'
 import { SystemUsbRequestService } from './usb/system-usb.service'
@@ -172,5 +173,13 @@ export class ArmSystemRequestService {
       this._io = new SystemIORequestService(this.http)
     }
     return this._io
+  }
+
+  private _sensor?: SystemSensorRequestService
+  public get sensor(): SystemSensorRequestService {
+    if (!this._sensor) {
+      this._sensor = new SystemSensorRequestService(this.http)
+    }
+    return this._sensor
   }
 }

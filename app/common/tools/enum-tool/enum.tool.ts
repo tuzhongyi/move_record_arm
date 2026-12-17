@@ -1,4 +1,5 @@
 import { DeviceProtocolType } from '../../../data-core/enums/device-protocol-type.enum'
+import { EventType } from '../../../data-core/enums/event-type.enum'
 import { ProcessState } from '../../../data-core/enums/process-state.enum'
 import { ProxyChannelState } from '../../../data-core/enums/proxy-channel-state.enum'
 import { Manager } from '../../../data-core/requests/managers/manager'
@@ -7,6 +8,48 @@ import { EnumDeviceTool } from './enum-device.tool'
 
 export class EnumTool {
   static device = new EnumDeviceTool()
+
+  static async EventType(value?: number): Promise<string> {
+    return new Promise<string>((resolve) => {
+      Manager.capability.event
+        .then((capability) => {
+          if (capability.EventTypes) {
+            let _enum = capability.EventTypes.find(
+              (x) => x.Value == value?.toString()
+            )
+            if (_enum) {
+              resolve(_enum.Name)
+              return
+            }
+          }
+          resolve(Language.EventType(value as EventType))
+        })
+        .catch(() => {
+          resolve(Language.EventType(value as EventType))
+        })
+    })
+  }
+
+  static async EventTriggerType(value?: number): Promise<string> {
+    return new Promise<string>((resolve) => {
+      Manager.capability.event
+        .then((capability) => {
+          if (capability.TriggerTypes) {
+            let _enum = capability.TriggerTypes.find(
+              (x) => x.Value == value?.toString()
+            )
+            if (_enum) {
+              resolve(_enum.Name)
+              return
+            }
+          }
+          resolve(value !== undefined ? value.toString() : '-')
+        })
+        .catch(() => {
+          resolve(value !== undefined ? value.toString() : '-')
+        })
+    })
+  }
 
   static async ProxyChannelState(value?: ProxyChannelState): Promise<string> {
     return new Promise<string>((resolve) => {

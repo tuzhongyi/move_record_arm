@@ -1,16 +1,20 @@
 import { wait } from '../../../common/tools/wait'
 import { DeviceCapability } from '../../models/capabilities/arm/device-capability.model'
+import { EventCapability } from '../../models/capabilities/arm/event-capability.model'
 import { GpsCapability } from '../../models/capabilities/arm/gps-capability.model'
 import { InputProxyCapability } from '../../models/capabilities/arm/input-proxy-capability.model'
 import { NetworkCapability } from '../../models/capabilities/arm/network-capability.model'
 import { SecurityCapability } from '../../models/capabilities/arm/security-capability.model'
+import { SensorCapability } from '../../models/capabilities/arm/sensor-capability.model'
 import { HowellHttpClient } from '../http-client'
+import { ArmEventRequestService } from '../services/event/event.service'
 import { ArmSystemRequestService } from '../services/system/system.service'
 
 export class CapabilityManager {
   private client = new HowellHttpClient.HttpClient()
   private service = {
     system: new ArmSystemRequestService(this.client.http),
+    event: new ArmEventRequestService(this.client.http),
   }
 
   private loading = {
@@ -19,6 +23,8 @@ export class CapabilityManager {
     network: false,
     inputproxy: false,
     gps: false,
+    sensor: false,
+    event: false,
   }
 
   private _device?: DeviceCapability
@@ -163,6 +169,76 @@ export class CapabilityManager {
         this.loading.gps = false
         resolve(this._gps)
       })
+    })
+  }
+
+  private _sensor?: SensorCapability
+  public get sensor(): Promise<SensorCapability> {
+    if (this.loading.sensor) {
+      return new Promise<SensorCapability>((resolve) => {
+        wait(
+          () => {
+            return this.loading.sensor === false && !!this._sensor
+          },
+          () => {
+            if (this._sensor) {
+              resolve(this._sensor)
+            }
+          }
+        )
+      })
+    }
+    if (this._sensor) {
+      return Promise.resolve(this._sensor)
+    }
+    this.loading.sensor = true
+    return new Promise<SensorCapability>((resolve, reject) => {
+      this.service.system.sensor
+        .capability()
+        .then((x) => {
+          this._sensor = x
+          this.loading.sensor = false
+          resolve(this._sensor)
+        })
+        .catch((e) => {
+          this.loading.sensor = false
+          reject(e)
+        })
+    })
+  }
+
+  private _event?: EventCapability
+  public get event(): Promise<EventCapability> {
+    if (this.loading.event) {
+      return new Promise<EventCapability>((resolve) => {
+        wait(
+          () => {
+            return this.loading.event === false && !!this._event
+          },
+          () => {
+            if (this._event) {
+              resolve(this._event)
+            }
+          }
+        )
+      })
+    }
+    if (this._event) {
+      return Promise.resolve(this._event)
+    }
+    this.loading.event = true
+    return new Promise<EventCapability>((resolve, reject) => {
+      this.service.event
+        .capability()
+        .then((x) => {
+          this._event = x
+          this.loading.event = false
+          resolve(this._event)
+        })
+        .catch((e) => {
+          this.loading.event = false
+          reject(e)
+        })
     })
   }
 }

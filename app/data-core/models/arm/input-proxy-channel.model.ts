@@ -62,6 +62,28 @@ export class InputProxyChannel implements IIdNameModel<number> {
   /**	Boolean	是否启用IO输入联动录像	O	RW */
   IORecorded?: boolean
 
+  /**
+   * Boolean
+   * 是否由这一路控制云台。
+   * 可选。
+   * 各通道单独保存，不因同一台设备的其他通道而改写。
+   * 未填或 false 不阻止云台操作。
+   * O
+   * RW
+   **/
+  PTZEnabled?: boolean
+
+  /**
+   * Boolean
+   * 是否由这一路作为热成像通道。
+   * 可选。
+   * 各通道单独保存，不因同一台设备的其他通道而改写。
+   * 未填或 false 不触发热成像相关拦截。
+   * O
+   * RW
+   **/
+  ThermalEnabled?: boolean
+
   static create() {
     let data = new InputProxyChannel()
     data.Id = 0

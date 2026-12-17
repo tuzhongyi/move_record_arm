@@ -6,6 +6,7 @@ import { IOState } from '../data-core/enums/io/io-state.enum'
 import { LensType } from '../data-core/enums/lens-type.enum'
 import { ProcessState } from '../data-core/enums/process-state.enum'
 import { ProxyChannelState } from '../data-core/enums/proxy-channel-state.enum'
+import { SensorInterfaceType } from '../data-core/enums/sensor-interface-type.enum'
 import { CoverState } from '../data-core/enums/robot/cover-state.enum'
 import { MajorType } from '../data-core/enums/robot/major-type.enum'
 import { MeshNodeType } from '../data-core/enums/robot/mesh-node-type.model'
@@ -82,6 +83,8 @@ export class Language {
         return DeviceProtocolType.Howell8000
       case DeviceProtocolType.Onvif:
         return DeviceProtocolType.Onvif
+      case DeviceProtocolType.Rtsp:
+        return DeviceProtocolType.Rtsp
 
       default:
         return def
@@ -320,6 +323,17 @@ export class Language {
         return '是'
       case false:
         return '否'
+      default:
+        return def
+    }
+  }
+
+  static SensorInterfaceType(value?: SensorInterfaceType, def = '未知') {
+    switch (value) {
+      case SensorInterfaceType.SerialPort:
+        return '串口'
+      case SensorInterfaceType.GpioPin:
+        return 'GPIO针脚'
       default:
         return def
     }
